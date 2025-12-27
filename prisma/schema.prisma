@@ -11,11 +11,15 @@ datasource db {
     url      = env("DATABASE_URL")
 }
 
-model Post {
-    id        Int      @id @default(autoincrement())
-    name      String
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+model Person {
+    id        BigInt    @id @default(autoincrement())
+    firstName String    @map("first_name") @db.VarChar(100)
+    lastName  String    @map("last_name") @db.VarChar(100)
+    email     String?   @db.VarChar(255)
+    phone     String?   @db.VarChar(20)
+    birthDate DateTime? @map("birth_date") @db.Date
+    createdAt DateTime  @default(now()) @map("created_at")
+    updatedAt DateTime  @updatedAt @map("updated_at")
 
-    @@index([name])
+    @@map("person")
 }
